@@ -1,0 +1,19 @@
+{
+  "name": "campusconnect-backend",
+  "version": "1.2.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node --watch src/index.js",
+    "start": "node src/index.js",
+    "make:sysadmin": "node src/dev/make-sysadmin.js",
+    "grant:sysadmins": "node src/dev/grant-sysadmins.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "firebase-admin": "^12.6.0",
+    "joi": "^17.13.3"
+  }
+}

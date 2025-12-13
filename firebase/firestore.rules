@@ -1,0 +1,24 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function hasRole(r) { return request.auth != null && request.auth.token.role == r; }
+    function isAuthed() { return request.auth != null; }
+    function isSelf(uid) { return isAuthed() && request.auth.uid == uid; }
+
+    match /club_registrations/{id} {
+      allow create: if isAuthed();
+      allow read: if hasRole('dept_admin') || hasRole('sys_admin') || (isAuthed() && isSelf(resource.data.requesterUid));
+      allow update, delete: if hasRole('dept_admin') || hasRole('sys_admin');
+    }
+    match /clubs/{id} {
+      allow read: if isAuthed();
+      allow write: if hasRole('dept_admin') || hasRole('sys_admin');
+    }
+    match /role_requests/{id} {
+      allow create: if isAuthed();
+      allow read: if hasRole('sys_admin') || (isAuthed() && isSelf(resource.data.requesterUid));
+      allow update, delete: if hasRole('sys_admin');
+    }
+    match /{document=**} { allow read, write: if false; }
+  }
+}
